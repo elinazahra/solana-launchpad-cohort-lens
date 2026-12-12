@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Offline analytics for Solana launchpad cohorts using CoinGecko Onchain data.">
+  <title>Solana Launchpad Cohort Lens</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Cohort<span>Lens</span></a>
+    <span class="network">● Solana · Analytics</span>
+  </header>
+  <main>
+    <section class="hero">
+      <small>COHORT ANALYTICS · EVIDENCE FIRST</small>
+      <h1>What stays observable <em>after launch?</em></h1>
+      <p>Compare real daily OHLCV candles for Pump.fun and Raydium LaunchLab launch-age cohorts. Inspect an individual mint's price and volume history alongside pool-origin, migration, and current-snapshot evidence.</p>
+      <div class="meta">
+        <span id="health">Loading offline snapshot…</span>
+        <span>Snapshot: <b id="updated">unknown</b></span>
+        <span>Source: <b id="snapshotVersion">unknown</b></span>
+        <span>Daily candles: <b id="candleCount">unknown</b></span>
+      </div>
+    </section>
+    <section class="notice" id="notice" hidden>
+      <b>Read the data limits before comparing cohorts.</b>
+      <p id="noticeText"></p>
+    </section>
+    <section class="threshold">
+      <div><small>SEPARATE MEASUREMENTS</small><h2>OHLCV history &amp; current context</h2></div>
+      <div>Historical source<b>Daily OHLCV candles by pool</b></div>
+      <div>Current snapshot<b>Reserve · holders · 24h volume</b></div>
+      <p>Per-mint charts show the earliest base-token pool; a separate main-pool series appears where captured. Missing calendar dates are unknown, not proof of inactivity. Last-candle recency measures source freshness, not retention. Current reserve is pool liquidity, not historical D7/D30 reserve or token valuation.</p>
+    </section>
+    <section class="signalbox">
+      <div class="heading"><div><small>COHORT SIGNALS</small><h2>Observed volume and source freshness</h2></div></div>
+      <p class="signal-note">These are descriptive shares, not active-day or retention rates. Volume is scoped to the earliest origin pool; candle freshness compares its latest record with the snapshot time.</p>
+      <div id="signals" class="signal-grid"></div>
+    </section>
+    <section class="conclusionbox">
+      <div class="heading"><div><small>SO WHAT?</small><h2>What can you conclude?</h2></div></div>
+      <p class="so-what-callout" id="soWhat"></p>
+      <p class="signal-note">A returned daily candle is an observed record for that pool and date. A missing date is unknown; the dashboard does not treat it as a zero-volume or inactive day.</p>
+      <div id="conclusions" class="conclusion-grid"></div>
+    </section>
+    <section class="chartbox">
+      <div class="heading"><div><small>VISUAL COMPARISON</small><h2>How much is observable now?</h2></div></div>
+      <p class="signal-note">Bars show the same descriptive shares as the cards above: tokens with positive origin-pool 24h volume and tokens whose latest origin-pool candle is under 24 hours old.</p>
+      <div class="chart-wrap"><svg id="cohortChart" viewBox="0 0 900 250" role="img" aria-label="Cohort comparison chart"></svg></div>
+      <div class="chart-legend"><span><i class="legend-volume"></i>24h volume &gt; $0</span><span><i class="legend-freshness"></i>Latest candle &lt; 24h</span></div>
+    </section>
+    <section class="tablebox">
+      <div class="heading"><div><small>LAUNCH-AGE COHORTS</small><h2>Launchpad comparison</h2></div><span id="count">0 cohorts</span></div>
+      <table>
+        <thead><tr><th>Launchpad</th><th>Age window</th><th>Capture</th><th>Mints</th><th>24h volume · median / mean / &gt;0</th><th>Last candle · median age / &lt;24h</th><th>Mints with returned daily candles</th><th>Median origin-pool candle records / mint</th><th>Median origin-pool OHLCV volume / mint</th><th>Median current reserve</th><th>Holders · median / mean / ≤1</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="11" class="empty">Loading verified snapshot…</td></tr></tbody>
+      </table>
+      <p>Daily history coverage counts mints with at least one returned origin-pool candle; it does not measure calendar-day completeness. Reserve, holder count, and 24-hour volume are measured at the snapshot time and use different field scopes.</p>
+    </section>
+    <section class="detailbox" id="evidence">
+      <div class="heading"><div><small>MINT-LEVEL EVIDENCE</small><h2>Origin, migration &amp; daily history</h2></div></div>
+      <div id="details"></div>
+    </section>
+    <section class="cards">
+      <article><small>01 · ORIGIN</small><h3>Verify the launch</h3><p>Mint, earliest base-token pool, DEX, and pool-created time support origin tracing. A ticker or category tag alone is not enough evidence.</p></article>
+      <article><small>02 · MIGRATION</small><h3>Follow the same mint</h3><p>Graduation state and destination pool are shown as evidence for the same token. Migration does not create a second cohort member.</p></article>
+      <article><small>03 · LIMITS</small><h3>Records are not retention</h3><p>Charts show the candles CoinGecko returned. Missing dates stay unknown; candle count and freshness do not prove continuous trading or token survival.</p></article>
+    </section>
+    <section class="source" id="source"><span>Data: CoinGecko Onchain API · Solana</span><span>Market data provided by CoinGecko</span></section>
+  </main>
+  <footer>Solana Launchpad Cohort Lens · Historical daily OHLCV candles and current snapshots are reported separately.</footer>
+</body>
+</html>

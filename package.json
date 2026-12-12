@@ -1,0 +1,11 @@
+﻿{
+  "name": "solana-launchpad-cohort-lens",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "import:snapshot": "node scripts/import-muse-snapshot.mjs",
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
