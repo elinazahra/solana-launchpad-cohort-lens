@@ -3,7 +3,7 @@
 **Project:** Solana Launchpad Cohort Lens
 **Track:** Long Tail Analytics
 **Submission deadline:** 15 December 2026, 23:59 UTC
-**Status:** v2 daily-candle release candidate has passed a 390px mobile viewport and drawer check, desktop section-scroll test, and clean extracted-bundle test. The dashboard now has a sticky desktop rail, mobile drawer, and scrollspy; the comparison table fits the 1,112 px desktop content area and adapts into labeled metric cards at 390 px. Refreshed screenshots cover the overview, mobile layout, signals, chart, and comparison table. Demo video/link and bounty submission remain pending.
+**Status:** v2 daily-candle release candidate has passed a 390px mobile viewport and drawer check, desktop section-scroll test, and clean extracted-bundle test. The dashboard now has a sticky desktop rail, mobile drawer, and scrollspy; the comparison table fits the 1,112 px desktop content area and adapts into labeled metric cards at 390 px. Refreshed screenshots cover the overview, mobile layout, signals, chart, and comparison table. A captioned 14-second WebM visual preview is included; public demo hosting and the Superteam Earn submission remain pending. The full three-minute walkthrough script is included.
 
 ## Project summary
 
@@ -23,9 +23,9 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1 and v2 raw captures, normalized snapshot, tests, docs, and screenshots; excludes `.git` and `node_modules`). Verify its SHA-256 from the downloaded artifact before submission.
+- Offline release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1 and v2 raw captures, normalized snapshot, tests, docs, screenshots, and the captioned WebM preview; excludes `.git` and `node_modules`). Verify its SHA-256 from the downloaded artifact before submission.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
-- Live or recorded demo: pending
+- Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo hosting remains pending.
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
 - Mobile viewport (390px) layout and navigation drawer: [cohort-lens-mobile.png](./screenshots/cohort-lens-mobile.png), [cohort-lens-mobile-drawer.png](./screenshots/cohort-lens-mobile-drawer.png)
 - Cohort signal bars and low-n treatment: [cohort-lens-signals.png](./screenshots/cohort-lens-signals.png)
@@ -42,5 +42,6 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 - Local package: `release/cohort-lens-submission.zip`
 - Repository: https://github.com/elinazahra/solana-launchpad-cohort-lens
-- Demo: pending
+- Demo preview: `demo/cohort-lens-preview.webm`
+- Public demo link: pending
 - Bounty submission: pending

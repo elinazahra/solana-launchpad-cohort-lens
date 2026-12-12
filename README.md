@@ -43,6 +43,10 @@ The cohorts contain Solana token mints and pools associated with Pump.fun and Ra
 
 Since the project began on 1 December 2026, the work has produced a separate cohort-analysis app, a deterministic snapshot importer and validation path, per-cohort metrics with explicit unknown handling, cohort comparison charts, mint-level OHLCV charts, searchable and sortable pool evidence, an offline read-only API, methodology and attribution docs, and a clean release/test package. The app separates historical daily candle records from current snapshot measurements and avoids inferring inactivity or retention from missing dates.
 
+## Demo preview
+
+A short captioned WebM previews the overview, cohort signals, chart, desktop comparison, and 390 px mobile cards: [Cohort Lens preview](./demo/cohort-lens-preview.webm). The three-minute walkthrough script remains in [DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
+
 ## Dashboard screenshots
 
 The desktop section rail stays visible while scrolling. The 11-column comparison table fits the 1,112 px content area at a 1,357 px viewport; at 390 px it becomes readable metric cards with no page-level horizontal overflow. The navigation becomes a drawer, and the 498-row Pump.fun D7 evidence table stays collapsed until expanded. These screenshots use the current snapshot and responsive layout.
