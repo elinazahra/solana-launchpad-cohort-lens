@@ -23,7 +23,7 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1 and v2 raw captures, normalized snapshot, tests, docs, and screenshots; excludes `.git` and `node_modules`). SHA-256: `40F6E90D17CA555F5C29CA2D35859A021F170622B261EA742EABB50BAE80F3E8`.
+- Offline release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1 and v2 raw captures, normalized snapshot, tests, docs, and screenshots; excludes `.git` and `node_modules`). Verify its SHA-256 from the downloaded artifact before submission.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
 - Live or recorded demo: pending
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
