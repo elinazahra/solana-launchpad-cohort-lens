@@ -106,6 +106,17 @@ function renderSoWhat(cohorts) {
     const cohortName = `${cohort.launchpadName ?? cohort.launchpadId} D${cohort.horizonDays}`;
     return `${cohortName}: ${Number.isFinite(median) ? number(median) : "unknown"}`;
   });
+  const volumeCohorts = valid.map(cohort => ({
+    name: `${cohort.launchpadName ?? cohort.launchpadId} D${cohort.horizonDays}`,
+    rate: Number(cohort.snapshotSummary?.volume24hPositiveRate)
+  })).filter(cohort => Number.isFinite(cohort.rate));
+  const volumeFinding = volumeCohorts.length
+    ? (() => {
+        const lowest = volumeCohorts.reduce((a, b) => b.rate < a.rate ? b : a);
+        const highest = volumeCohorts.reduce((a, b) => b.rate > a.rate ? b : a);
+        return `Observed snapshot context: positive origin-pool 24h volume ranges from ${percent(lowest.rate)} (${lowest.name}) to ${percent(highest.rate)} (${highest.name}); this is a descriptive spread, not a launchpad ranking.`;
+      })()
+    : "No comparable positive-volume snapshot rates are available.";
   const samples = valid.filter(cohort => cohort.captureStatus === "sample")
     .map(cohort => `${cohort.launchpadName ?? cohort.launchpadId} D${cohort.horizonDays} (n=${number(cohort.totalTokens)})`);
   const smallGroups = valid.filter(cohort => cohort.totalTokens < 30)
@@ -117,7 +128,7 @@ function renderSoWhat(cohorts) {
     ? `All ${number(totalMints)} included mints have at least one returned earliest-pool candle.`
     : `${number(mintsWithCandles)} of ${number(totalMints)} included mints have at least one returned earliest-pool candle.`;
   const comparisonLimit = caveats.length ? ` ${caveats.join(" ")}` : "";
-  soWhat.textContent = `${coverage} Median returned candle-bearing dates per mint by cohort: ${cohortSummaries.join("; ")}. These records describe available source history, not continuous trading or token survival. Missing dates are unknown.${comparisonLimit} The data do not establish which launchpad performs better.`;
+  soWhat.textContent = `${coverage} Median returned candle-bearing dates per mint by cohort: ${cohortSummaries.join("; ")}. These records describe available source history, not continuous trading or token survival. Missing dates are unknown. ${volumeFinding}${comparisonLimit} The data do not establish which launchpad performs better.`;
 }
 
 function renderChart(cohorts) {
