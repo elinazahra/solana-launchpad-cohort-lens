@@ -43,6 +43,30 @@ The cohorts contain Solana token mints and pools associated with Pump.fun and Ra
 
 Since the project began on 1 December 2026, the work has produced a separate cohort-analysis app, a deterministic snapshot importer and validation path, per-cohort metrics with explicit unknown handling, cohort comparison charts, mint-level OHLCV charts, searchable and sortable pool evidence, an offline read-only API, methodology and attribution docs, and a clean release/test package. The app separates historical daily candle records from current snapshot measurements and avoids inferring inactivity or retention from missing dates.
 
+## Dashboard screenshots
+
+The desktop section rail stays visible while scrolling. The 11-column comparison table fits the 1,112 px content area at a 1,357 px viewport; at 390 px it becomes readable metric cards with no page-level horizontal overflow. The navigation becomes a drawer, and the 498-row Pump.fun D7 evidence table stays collapsed until expanded. These screenshots use the current snapshot and responsive layout.
+
+### Desktop overview
+
+![Cohort Lens desktop dashboard with sticky section navigation](./screenshots/cohort-lens-dashboard.png)
+
+### Mobile layout and navigation drawer
+
+![Cohort Lens at a 390 px mobile viewport](./screenshots/cohort-lens-mobile.png)
+
+![Cohort Lens section navigation drawer at a 390 px viewport](./screenshots/cohort-lens-mobile-drawer.png)
+
+### Cohort signals and comparison
+
+![Observed volume and source freshness across four cohorts](./screenshots/cohort-lens-signals.png)
+
+![Descriptive cohort comparison chart](./screenshots/cohort-lens-chart.png)
+
+![Eleven-column launchpad comparison at desktop width without horizontal scrolling](./screenshots/cohort-lens-comparison.png)
+
+![Launchpad comparison adapted into metric cards on a 390 px screen](./screenshots/cohort-lens-mobile-comparison.png)
+
 ## Reuse and project separation
 
 The existing private Solana Token Analyzer repository remains private and untouched. This project does not reuse its frontend, backend, or credentials. It uses the v1 market-data fields carried into the Muse-provided v2 snapshot; v2 adds the daily OHLCV rows and corrected candle bounds. The Cohort Lens application code, UI, metrics, importer, tests, and documentation are separate new work. No API key, wallet secret, database URL, or synthetic market observation belongs in the public project.

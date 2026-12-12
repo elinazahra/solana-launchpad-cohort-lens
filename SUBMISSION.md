@@ -3,7 +3,7 @@
 **Project:** Solana Launchpad Cohort Lens
 **Track:** Long Tail Analytics
 **Submission deadline:** 15 December 2026, 23:59 UTC
-**Status:** v2 daily-candle release candidate has passed a 390px mobile viewport check and clean extracted-bundle test. The public repository is live and the final package is checked in at `release/cohort-lens-submission.zip`. Demo video/link and bounty submission remain pending.
+**Status:** v2 daily-candle release candidate has passed a 390px mobile viewport and drawer check, desktop section-scroll test, and clean extracted-bundle test. The dashboard now has a sticky desktop rail, mobile drawer, and scrollspy; the comparison table fits the 1,112 px desktop content area and adapts into labeled metric cards at 390 px. Refreshed screenshots cover the overview, mobile layout, signals, chart, and comparison table. Demo video/link and bounty submission remain pending.
 
 ## Project summary
 
@@ -27,13 +27,14 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
 - Live or recorded demo: pending
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
-- Mobile viewport (390px) layout: [cohort-lens-mobile.png](./screenshots/cohort-lens-mobile.png)
+- Mobile viewport (390px) layout and navigation drawer: [cohort-lens-mobile.png](./screenshots/cohort-lens-mobile.png), [cohort-lens-mobile-drawer.png](./screenshots/cohort-lens-mobile-drawer.png)
 - Cohort signal bars and low-n treatment: [cohort-lens-signals.png](./screenshots/cohort-lens-signals.png)
 - Cohort share chart: [cohort-lens-chart.png](./screenshots/cohort-lens-chart.png)
+- Responsive launchpad comparison: [desktop](./screenshots/cohort-lens-comparison.png), [mobile cards](./screenshots/cohort-lens-mobile-comparison.png)
 - Mint-level OHLCV chart: [cohort-lens-mint-chart.png](./screenshots/cohort-lens-mint-chart.png)
 - Mint-level origin, migration, OHLCV, and current snapshot evidence: [cohort-lens-evidence.png](./screenshots/cohort-lens-evidence.png)
 - CoinGecko attribution in the app footer: [cohort-lens-attribution.png](./screenshots/cohort-lens-attribution.png)
-- Independent review: Muse verified UI content. OpenCode independently verified the public repository, final package hash, extracted tests, offline API, and credential scan.
+- Independent review: Muse checked dashboard values against the cohort rows and chart; OpenCode reviewed the v2 app/data and independently verified a clean extracted bundle. The refreshed screenshots now match the live v2 metrics; this bundle is also verified below.
 - Clean offline run and test result: verified from the rebuilt extracted bundle; 15/15 tests pass and no API key is required.
 - Local API smoke: `/api/health` and `/api/cohorts` return 200 from the v2 manifest; browser shows 4 cohorts, 1,190 mints, and 5,306 candles.
 

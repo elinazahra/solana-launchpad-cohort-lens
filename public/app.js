@@ -11,6 +11,70 @@ const soWhat = document.querySelector("#soWhat");
 const cohortChart = document.querySelector("#cohortChart");
 const notice = document.querySelector("#notice");
 const noticeText = document.querySelector("#noticeText");
+const navToggle = document.querySelector("#navToggle");
+const sectionNav = document.querySelector("#sectionNav");
+const navScrim = document.querySelector("#navScrim");
+const navClose = document.querySelector("#navClose");
+
+function setActiveSection(id) {
+  for (const link of sectionNav.querySelectorAll("a[href^='#']")) {
+    if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function setDrawerOpen(open) {
+  document.body.classList.toggle("nav-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close section menu" : "Open section menu");
+  navScrim.hidden = !open;
+  if (open) sectionNav.querySelector("a")?.focus();
+  else if (sectionNav.contains(document.activeElement)) navToggle.focus();
+}
+
+navToggle.addEventListener("click", () => setDrawerOpen(navToggle.getAttribute("aria-expanded") !== "true"));
+navClose.addEventListener("click", () => setDrawerOpen(false));
+navScrim.addEventListener("click", () => setDrawerOpen(false));
+sectionNav.querySelectorAll("a[href^='#']").forEach(link => {
+  link.addEventListener("click", () => {
+    setActiveSection(link.hash.slice(1));
+    if (window.matchMedia("(max-width: 1355px)").matches) setDrawerOpen(false);
+  });
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.body.classList.contains("nav-open")) setDrawerOpen(false);
+});
+
+const navSections = [...sectionNav.querySelectorAll("a[href^='#']")]
+  .map(link => document.querySelector(link.hash))
+  .filter(Boolean);
+function updateActiveFromViewport() {
+  const line = window.innerHeight * 0.28;
+  let active = navSections[0];
+  for (const section of navSections) {
+    if (section.getBoundingClientRect().top <= line) active = section;
+    else break;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = navSections.at(-1);
+  if (active) setActiveSection(active.id);
+}
+let navUpdatePending = false;
+function queueNavUpdate() {
+  if (navUpdatePending) return;
+  navUpdatePending = true;
+  requestAnimationFrame(() => {
+    navUpdatePending = false;
+    updateActiveFromViewport();
+  });
+}
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(queueNavUpdate, { rootMargin: "-18% 0px -72% 0px", threshold: 0 });
+  navSections.forEach(section => navObserver.observe(section));
+}
+window.addEventListener("scroll", queueNavUpdate, { passive: true });
+window.addEventListener("resize", queueNavUpdate);
+window.addEventListener("hashchange", queueNavUpdate);
+queueNavUpdate();
 
 const number = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value) : "unknown";
 const dollars = value => Number.isFinite(value) ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value) : "unknown";
@@ -172,34 +236,54 @@ function renderChart(cohorts) {
 function renderCohort(cohort) {
   const row = document.createElement("tr");
   if (cohort.dataStatus !== "valid") {
-    [cohort.launchpadName ?? cohort.launchpadId ?? "unknown", cohort.ageLabel ?? "unknown", "invalid", number(cohort.totalTokens), "unknown", "unknown", "unknown", "unknown", "unknown", "unknown", "unknown"].forEach(value => row.append(cell(value)));
+    const labels = ["Launchpad", "Age window", "Capture", "Mints", "24h volume · median / mean / >0", "Last candle · median age / <24h", "With daily candles", "Median candles / mint", "Median volume / mint", "Median reserve", "Holders · median / mean / ≤1"];
+    [cohort.launchpadName ?? cohort.launchpadId ?? "unknown", cohort.ageLabel ?? "unknown", "invalid", number(cohort.totalTokens), "unknown", "unknown", "unknown", "unknown", "unknown", "unknown", "unknown"].forEach((value, index) => {
+      const td = cell(value);
+      td.dataset.label = labels[index];
+      row.append(td);
+    });
     return row;
   }
 
   const ohlcv = cohort.ohlcvMetrics ?? {};
   const snapshot = cohort.snapshotSummary ?? {};
   const daily = cohort.dailyOhlcvMetrics ?? {};
-  const windowLabel = `D${cohort.horizonDays} · ${number(cohort.poolAgeHoursMin)}–${number(cohort.poolAgeHoursMax)} h`;
-  const capture = `${cohort.captureStatus === "sample" ? "sample" : "census"}${cohort.totalTokens < 30 ? " · low n" : ""}`;
-  const coverage = `${number(daily.mintsWithAnyCandle)} / ${number(daily.mintHistorySampleSize)} mints with returned candles`;
+  const windowLabel = "D" + cohort.horizonDays + " \u00b7 " + number(cohort.poolAgeHoursMin) + "\u2013" + number(cohort.poolAgeHoursMax) + "\u00a0h";
+  const capture = (cohort.captureStatus === "sample" ? "sample" : "census") + (cohort.totalTokens < 30 ? " \u00b7 low\u00a0n" : "");
+  const coverage = number(daily.mintsWithAnyCandle) + " / " + number(daily.mintHistorySampleSize);
   if (cohort.totalTokens < 30) row.classList.add("low-sample");
   const values = [
     cohort.launchpadName ?? cohort.launchpadId ?? "unknown",
     windowLabel,
     capture,
     number(cohort.totalTokens),
-    `${dollars(snapshot.medianVolume24hUsd)} / ${dollars(snapshot.meanVolume24hUsd)} · ${percent(snapshot.volume24hPositiveRate)} >0 · n=${number(snapshot.volume24hSampleSize)}`,
-    `${number(snapshot.medianLastCandleAgeHours)} h median · ${percent(snapshot.lastCandleWithin24hRate)} <24h · n=${number(snapshot.lastCandleRecencySampleSize)}`,
+    dollars(snapshot.medianVolume24hUsd) + " / " + dollars(snapshot.meanVolume24hUsd) + "\n" + percent(snapshot.volume24hPositiveRate) + " >0",
+    number(snapshot.medianLastCandleAgeHours) + "\u00a0h median\n" + percent(snapshot.lastCandleWithin24hRate) + " <24h",
     coverage,
-    `${number(ohlcv.medianCandleRecordsPerToken)} · n=${number(ohlcv.candleSampleSize)}`,
-    `${dollars(ohlcv.medianVolumeTotalUsd)} · n=${number(ohlcv.volumeSampleSize)}`,
-    `${dollars(snapshot.medianReserveUsd)} · n=${number(snapshot.reserveSampleSize)}`,
-    `${number(snapshot.medianHolderCount)} / ${number(snapshot.meanHolderCount)} · ${percent(snapshot.holdersAtMostOneRate)} ≤1 · n=${number(snapshot.holderSampleSize)}`
+    number(ohlcv.medianCandleRecordsPerToken),
+    dollars(ohlcv.medianVolumeTotalUsd),
+    dollars(snapshot.medianReserveUsd),
+    number(snapshot.medianHolderCount) + " / " + number(snapshot.meanHolderCount) + "\n" + percent(snapshot.holdersAtMostOneRate) + " \u22641" + (snapshot.holderSampleSize !== cohort.totalTokens ? " (n=" + number(snapshot.holderSampleSize) + ")" : "")
   ];
-  values.forEach(value => row.append(cell(value)));
+  const fullValues = [
+    values[0], values[1], values[2], values[3],
+    dollars(snapshot.medianVolume24hUsd) + " / " + dollars(snapshot.meanVolume24hUsd) + " \u00b7 " + percent(snapshot.volume24hPositiveRate) + " >0 \u00b7 n=" + number(snapshot.volume24hSampleSize),
+    number(snapshot.medianLastCandleAgeHours) + "\u00a0h median \u00b7 " + percent(snapshot.lastCandleWithin24hRate) + " <24h \u00b7 n=" + number(snapshot.lastCandleRecencySampleSize),
+    number(daily.mintsWithAnyCandle) + " / " + number(daily.mintHistorySampleSize) + " mints with returned candles",
+    number(ohlcv.medianCandleRecordsPerToken) + " \u00b7 n=" + number(ohlcv.candleSampleSize),
+    dollars(ohlcv.medianVolumeTotalUsd) + " \u00b7 n=" + number(ohlcv.volumeSampleSize),
+    dollars(snapshot.medianReserveUsd) + " \u00b7 n=" + number(snapshot.reserveSampleSize),
+    number(snapshot.medianHolderCount) + " / " + number(snapshot.meanHolderCount) + " \u00b7 " + percent(snapshot.holdersAtMostOneRate) + " \u22641 \u00b7 n=" + number(snapshot.holderSampleSize)
+  ];
+  const labels = ["Launchpad", "Age window", "Capture", "Mints", "24h volume · median / mean / >0", "Last candle · median age / <24h", "With daily candles", "Median candles / mint", "Median volume / mint", "Median reserve", "Holders · median / mean / ≤1"];
+  values.forEach((value, index) => {
+    const td = cell(value);
+    td.dataset.label = labels[index];
+    td.title = fullValues[index];
+    row.append(td);
+  });
   return row;
 }
-
 function formatPrice(value) {
   return new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4, useGrouping: false }).format(value);
 }
