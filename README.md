@@ -45,11 +45,13 @@ The cohorts contain Solana token mints and pools associated with Pump.fun and Ra
 
 Since the project began on 1 December 2026, the work has produced a separate cohort-analysis app, a deterministic snapshot importer and validation path, per-cohort metrics with explicit unknown handling, cohort comparison charts, mint-level OHLCV charts, searchable and sortable pool evidence, an offline read-only API, methodology and attribution docs, and a clean release/test package. The app separates historical daily candle records from current snapshot measurements and avoids inferring inactivity or retention from missing dates.
 
-## Demo preview
+## Explore the demo
 
-A short captioned WebM previews the overview, cohort signals, chart, desktop comparison, and 390 px mobile cards: [Cohort Lens preview](./demo/cohort-lens-preview.webm). The three-minute walkthrough script remains in [DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
+[Open the dashboard](https://elinazahra.github.io/solana-launchpad-cohort-lens/) · [14-second visual preview](./demo/cohort-lens-preview.webm) · [Narrated walkthrough](./DEMO_SCRIPT.md) · [English captions](./demo/Cohort-Lens-Demo.en.srt)
 
-Live demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/ (GitHub Pages). The source is maintained on the public-release branch; the site is deployed from the gh-pages branch root.
+All four cohorts had a $0 median 24-hour origin-pool volume. In the D7 groups, 181 of 498 Pump.fun mints and 12 of 315 LaunchLab mints had positive volume. Search for `124J9tvdWfkriGT53rTYtB2ChUNQj8hV3jZeNr1Gpump` in Pump.fun D7 and choose **View OHLCV**. Its six daily candles total $1,841.95 despite a $0 snapshot value. **Close chart** returns to the evidence table.
+
+This repository includes the research inputs and importer. The [public-release branch](https://github.com/elinazahra/solana-launchpad-cohort-lens/tree/public-release) contains the standalone dashboard. GitHub Pages serves the `gh-pages` branch.
 
 ## Dashboard screenshots
 

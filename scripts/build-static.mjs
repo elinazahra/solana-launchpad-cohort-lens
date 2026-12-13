@@ -7,6 +7,20 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const DIST = join(ROOT, "dist");
 const manifest = JSON.parse(readFileSync(join(ROOT, "data", "cohorts.json"), "utf8").replace(/^\uFEFF/, ""));
 const verified = summarizeManifest(manifest);
+if (verified.snapshotStatus !== "verified" || !verified.cohorts.length) {
+  throw new Error("A verified snapshot with cohort records is required.");
+}
+let mintCount = 0;
+for (const cohort of verified.cohorts) {
+  if (cohort.dataStatus !== "valid" || !Array.isArray(cohort.rows) ||
+      cohort.rows.length !== cohort.tokens.length || cohort.rows.length !== cohort.totalTokens) {
+    throw new Error(`Cohort ${cohort.cohortId} has incomplete mint records.`);
+  }
+  mintCount += cohort.rows.length;
+}
+if (mintCount !== verified.snapshotMetadata?.total_mints) {
+  throw new Error("Mint rows do not match the verified snapshot total.");
+}
 const summary = {
   schemaVersion: verified.schemaVersion,
   generatedAt: verified.generatedAt,
@@ -17,7 +31,7 @@ const summary = {
     ? verified.sourceSnapshotFile.split(/[\\/]/).pop()
     : null,
   attribution: verified.attribution,
-  releaseProfile: "public-aggregates",
+  releaseProfile: "public-full",
   snapshotMetadata: {
     snapshot_at_utc: verified.snapshotMetadata?.snapshot_at_utc ?? null,
     windows_hours: verified.snapshotMetadata?.windows_hours ?? null,
@@ -43,7 +57,8 @@ const summary = {
     totalTokens: cohort.totalTokens,
     ohlcvMetrics: cohort.ohlcvMetrics,
     dailyOhlcvMetrics: cohort.dailyOhlcvMetrics,
-    snapshotSummary: cohort.snapshotSummary
+    snapshotSummary: cohort.snapshotSummary,
+    rows: cohort.rows
   }))
 };
 
@@ -53,4 +68,4 @@ copyFileSync(join(ROOT, "METHODOLOGY.md"), join(DIST, "METHODOLOGY.md"));
 mkdirSync(join(DIST, "data"), { recursive: true });
 writeFileSync(join(DIST, "data", "cohorts.json"), `${JSON.stringify(summary)}\n`, "utf8");
 
-process.stdout.write(`Built static dashboard for ${summary.cohorts.length} cohorts.\n`);
+process.stdout.write(`Built static dashboard for ${summary.cohorts.length} cohorts and ${mintCount} mints.\n`);

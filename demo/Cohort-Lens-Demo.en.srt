@@ -1,0 +1,185 @@
+1
+00:00:00,547 --> 00:00:02,385
+What can a zero hide?
+
+2
+00:00:02,803 --> 00:00:06,478
+Cohort Lens compares four groups
+of Solana tokens.
+
+3
+00:00:06,638 --> 00:00:12,305
+In every group, the median trading volume
+over 24 hours was zero dollars.
+
+4
+00:00:12,467 --> 00:00:13,881
+Look at the green bars.
+
+5
+00:00:14,031 --> 00:00:17,280
+Among week-old launches, 36.3%
+
+6
+00:00:17,320 --> 00:00:21,760
+of our Pump.fun sample had volume
+in their original pools.
+
+7
+00:00:21,906 --> 00:00:25,399
+For Raydium LaunchLab, it was 3.8%.
+
+8
+00:00:25,695 --> 00:00:29,074
+The same median hides
+a very different picture.
+
+9
+00:00:29,310 --> 00:00:33,380
+CoinGecko's Onchain API returned
+at least one daily candle
+
+10
+00:00:33,420 --> 00:00:37,198
+for each of the 1,190 tokens.
+
+11
+00:00:37,362 --> 00:00:39,351
+Let's see what those candles tell us.
+
+12
+00:00:39,643 --> 00:00:41,325
+Let's follow one token.
+
+13
+00:00:41,496 --> 00:00:44,490
+Its Solana mint address connects
+the original pool,
+
+14
+00:00:44,530 --> 00:00:47,145
+any migration, and the price history.
+
+15
+00:00:47,299 --> 00:00:50,674
+Even if the pool changes,
+we count the token once.
+
+16
+00:00:50,871 --> 00:00:53,889
+Paste the mint address,
+and we get one match.
+
+17
+00:00:54,028 --> 00:00:57,059
+On the right, zero dollars
+in the last day.
+
+18
+00:00:57,220 --> 00:01:01,820
+Yet six daily candles show
+over $1,800 in total.
+
+19
+00:01:01,964 --> 00:01:03,103
+Clear the search.
+
+20
+00:01:03,223 --> 00:01:06,943
+We can sort by the most recent candle,
+or by trading volume.
+
+21
+00:01:07,099 --> 00:01:13,107
+The busiest pool in this sample
+reported nearly $67,000 in a single day.
+
+22
+00:01:13,387 --> 00:01:14,862
+Back to our first token.
+
+23
+00:01:15,027 --> 00:01:16,819
+See that tall green bar?
+
+24
+00:01:16,938 --> 00:01:22,618
+The first day accounts for almost 99%
+of the volume across all six candles.
+
+25
+00:01:22,821 --> 00:01:25,114
+Here's a similar spike in another pool.
+
+26
+00:01:25,270 --> 00:01:27,244
+The bars show trading volume.
+
+27
+00:01:27,309 --> 00:01:30,187
+The candles above them show
+how prices moved.
+
+28
+00:01:30,338 --> 00:01:35,130
+Among week-old LaunchLab tokens,
+the median was just one daily candle.
+
+29
+00:01:35,283 --> 00:01:36,390
+Here's an example.
+
+30
+00:01:36,654 --> 00:01:39,778
+A missing date leaves us
+with an unanswered question.
+
+31
+00:01:39,959 --> 00:01:41,796
+Did anyone trade that day?
+
+32
+00:01:41,997 --> 00:01:45,709
+Now take a separate group of tokens,
+around 30 days old.
+
+33
+00:01:45,848 --> 00:01:50,276
+One in five on Pump.fun showed volume
+in its original pool.
+
+34
+00:01:50,391 --> 00:01:53,428
+On LaunchLab, only one of seven did.
+
+35
+00:01:53,584 --> 00:01:57,296
+With a group this small,
+one more would double the share.
+
+36
+00:01:57,471 --> 00:01:59,110
+Sampling matters, too.
+
+37
+00:01:59,258 --> 00:02:03,533
+We capped the week-old Pump.fun sample
+at 25 pages.
+
+38
+00:02:03,664 --> 00:02:06,788
+The order of results
+may favor busier pools.
+
+39
+00:02:06,954 --> 00:02:09,100
+Cohort Lens works offline.
+
+40
+00:02:09,227 --> 00:02:11,320
+Open the December 11th snapshot,
+
+41
+00:02:11,360 --> 00:02:15,070
+pick a mint, and see for yourself
+what a zero can hide.

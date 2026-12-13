@@ -3,7 +3,7 @@
 **Project:** Solana Launchpad Cohort Lens
 **Track:** Long Tail Analytics
 **Submission deadline:** 15 December 2026, 23:59 UTC
-**Status:** The public dashboard is live on GitHub Pages (https://elinazahra.github.io/solana-launchpad-cohort-lens/) and the public source is on the public-release branch. The dashboard gate passes: the local app and static build work offline from the CoinGecko snapshot, the Solana cohort context is visible, attribution links beside the chart, and 16/16 tests pass. The Superteam Earn submission is pending.
+The [dashboard](https://elinazahra.github.io/solana-launchpad-cohort-lens/) is live. The narrated walkthrough is ready for upload. A public video link and the Superteam Earn submission are pending.
 
 ## Project summary
 
@@ -23,8 +23,7 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1/v2 raw captures, normalized snapshot with per-mint records, tests, docs, screenshots, and demo preview). Its SHA-256 is recorded beside the artifact in [release/cohort-lens-submission.sha256](./release/cohort-lens-submission.sha256). The package was rebuilt from this tree and verified by clean extraction (16/16 tests).
-- Superseded aggregate-only demo candidate: [cohort-lens-public-demo.zip](./release/cohort-lens-public-demo.zip) (kept for history; the live Pages demo now serves the full verified records). SHA-256: `644566E44651235FFDCBC778940706CCDB498232B301BCAF4B28B7084B147549`.
+- The repository’s `release/` directory contains `cohort-lens-submission.zip` and a separate SHA-256 checksum. That source archive includes both raw captures, normalized mint records, the importer, offline app, tests, screenshots, captions and preview.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
 - Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
@@ -35,14 +34,14 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 - Mint-level OHLCV chart: [cohort-lens-mint-chart.png](./screenshots/cohort-lens-mint-chart.png)
 - Mint-level origin, migration, OHLCV, and current snapshot evidence: [cohort-lens-evidence.png](./screenshots/cohort-lens-evidence.png)
 - CoinGecko attribution: the app shows a linked “Powered by CoinGecko API” line below the cohort chart, and the README repeats the link beside its four dashboard screenshots.
-- Independent review: OpenCode reviewed the v2 app/data and route safety. 16/16 tests pass; the release ZIP was regenerated from this tree and verified by clean extraction (16/16 tests inside the archive).
-- Local static preview: the project-path homepage, CSS, JavaScript, cohort summary JSON, and methodology all return HTTP 200. The static summary contains four cohorts and does not require an API key.
+- Muse reviewed the dashboard and sample interpretation. OpenCode reviewed the v2 data, local app and release process. The static build test compares every exported mint and OHLCV series with the source snapshot.
+- Both server modes work from the same snapshot. The static preview includes all four cohorts, 1,190 mint rows and 5,306 candles.
 
 ## Submission links
 
 - Local package: `release/cohort-lens-submission.zip`
 - Repository: https://github.com/elinazahra/solana-launchpad-cohort-lens
 - Public source branch: https://github.com/elinazahra/solana-launchpad-cohort-lens/tree/public-release
-- Demo preview: `demo/cohort-lens-preview.webm`
+- [Narrated demo transcript](./DEMO_SCRIPT.md) · [English subtitles](./demo/Cohort-Lens-Demo.en.srt) · [Submission text](./demo/description.txt)
 - Public demo link: https://elinazahra.github.io/solana-launchpad-cohort-lens/
 - Bounty submission: pending

@@ -506,15 +506,19 @@ function createMintChartPanel() {
 function makeEvidenceTable(cohort) {
   const wrapper = document.createElement("div");
   wrapper.className = "evidence-scroll";
-  wrapper.id = "mint-evidence-table";
   const chartPanel = createMintChartPanel();
   const chartPanelId = "mint-chart-" + String(cohort.cohortId ?? "cohort").replace(/[^a-zA-Z0-9_-]/g, "-");
   chartPanel.element.id = chartPanelId;
   let activeChartButton = null;
+  function setChartState(button, expanded) {
+    const action = expanded ? "Hide" : "View";
+    button.textContent = action + " OHLCV";
+    button.setAttribute("aria-label", action + " daily OHLCV chart for " + button.dataset.chartMint);
+    button.setAttribute("aria-expanded", String(expanded));
+  }
   chartPanel.element.addEventListener("chart-hide", event => {
     if (!activeChartButton) return;
-    activeChartButton.textContent = "View OHLCV";
-    activeChartButton.setAttribute("aria-expanded", "false");
+    setChartState(activeChartButton, false);
     if (event.detail?.focusOpener) activeChartButton.focus();
     activeChartButton = null;
   });
@@ -566,10 +570,9 @@ function makeEvidenceTable(cohort) {
     const chartButton = document.createElement("button");
     chartButton.type = "button";
     chartButton.className = "chart-button";
-    chartButton.textContent = "View OHLCV";
-    chartButton.setAttribute("aria-label", `View daily OHLCV chart for ${item.mint}`);
+    chartButton.dataset.chartMint = item.mint;
+    setChartState(chartButton, false);
     chartButton.setAttribute("aria-controls", chartPanelId);
-    chartButton.setAttribute("aria-expanded", "false");
     chartButton.disabled = !item.dailyOhlcv?.earliestPool?.candles?.length;
     chartButton.addEventListener("click", () => {
       if (activeChartButton === chartButton) {
@@ -578,9 +581,7 @@ function makeEvidenceTable(cohort) {
       }
       if (activeChartButton) chartPanel.hide(false);
       activeChartButton = chartButton;
-      chartButton.textContent = "Hide OHLCV";
-      chartButton.setAttribute("aria-label", `Hide daily OHLCV chart for ${item.mint}`);
-      chartButton.setAttribute("aria-expanded", "true");
+      setChartState(chartButton, true);
       chartPanel.show(item);
     });
     chartCell.append(chartButton);
@@ -652,14 +653,23 @@ function makeEvidenceTable(cohort) {
       row.hidden = query.length > 0 && !row.dataset.search.includes(query);
       if (!row.hidden) visible++;
     }
+    if (activeChartButton?.closest("tr")?.hidden) chartPanel.hide(false);
     resultCount.textContent = number(visible) + " of " + number(dataRows.length) + " mints shown";
   };
   search.addEventListener("input", updateRows);
   const applySort = () => {
     const sorted = [...dataRows];
     if (sort.value === "mint") sorted.sort((a, b) => a.dataset.mint.localeCompare(b.dataset.mint));
-    if (sort.value === "recency") sorted.sort((a, b) => (Number(a.dataset.recency) || Infinity) - (Number(b.dataset.recency) || Infinity));
-    if (sort.value === "volume") sorted.sort((a, b) => (Number(b.dataset.volume) || -Infinity) - (Number(a.dataset.volume) || -Infinity));
+    if (sort.value === "recency" || sort.value === "volume") {
+      const metric = sort.value;
+      const direction = metric === "recency" ? 1 : -1;
+      sorted.sort((a, b) => {
+        const left = a.dataset[metric];
+        const right = b.dataset[metric];
+        if (left === "" || right === "") return Number(left === "") - Number(right === "");
+        return direction * (Number(left) - Number(right));
+      });
+    }
     body.replaceChildren(...sorted);
   };
   sort.addEventListener("change", () => {

@@ -1,0 +1,18 @@
+Solana Launchpad Cohort Lens
+
+What can a $0 median hide?
+
+Cohort Lens helps Solana researchers check whether a launchpad comparison holds up when they inspect individual pools. We grouped 1,190 mints by launchpad and pool age using a December 11 snapshot from the CoinGecko Onchain API. All four groups had a median 24-hour origin-pool volume of $0. Yet 181 of 498 mints in the week-old Pump.fun sample had positive volume, compared with 12 of 315 on Raydium LaunchLab.
+
+Search a mint and open its daily chart. One pool showing $0 in the last 24 hours recorded $1,842 across six returned candles, 98.7% of it on the first day. The dashboard keeps missing dates unknown, distinguishes migrated pools and runs offline. The Pump.fun sample was capped and the older LaunchLab group has only seven mints. These observations describe the snapshot and cannot establish retention or rank the launchpads.
+
+Live dashboard
+https://elinazahra.github.io/solana-launchpad-cohort-lens/
+
+Full source and offline instructions
+https://github.com/elinazahra/solana-launchpad-cohort-lens/tree/public-release
+
+Powered by CoinGecko API
+https://www.coingecko.com/en/api
+
+Narration generated with ElevenLabs · Gordon
