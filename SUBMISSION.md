@@ -23,7 +23,7 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1/v2 raw captures, normalized snapshot with per-mint records, tests, docs, screenshots, and demo preview). SHA-256: `CB4E6111F054049945372C6B672BEF9FC3CC689AA6B2BAD1A4856BA391BD1C65`. The package was rebuilt from this tree and verified by clean extraction (16/16 tests).
+- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1/v2 raw captures, normalized snapshot with per-mint records, tests, docs, screenshots, and demo preview). Its SHA-256 is recorded beside the artifact in [release/cohort-lens-submission.sha256](./release/cohort-lens-submission.sha256). The package was rebuilt from this tree and verified by clean extraction (16/16 tests).
 - Superseded aggregate-only demo candidate: [cohort-lens-public-demo.zip](./release/cohort-lens-public-demo.zip) (kept for history; the live Pages demo now serves the full verified records). SHA-256: `644566E44651235FFDCBC778940706CCDB498232B301BCAF4B28B7084B147549`.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
 - Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/

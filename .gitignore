@@ -8,3 +8,4 @@ coverage/
 release/
 !release/
 !release/cohort-lens-submission.zip
+!release/cohort-lens-submission.sha256
