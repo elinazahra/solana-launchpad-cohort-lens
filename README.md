@@ -4,7 +4,7 @@ Cohort Lens compares how much activity is observable in CoinGecko Onchain data f
 
 ## Run offline
 
-Requires Node.js 20 or later. The release includes verified aggregate data for all four cohorts. No install step, API key, or internet access is needed.
+Requires Node.js 20 or later. The release includes all verified cohort summaries, mint-level origin and migration evidence, current snapshots, and captured candle series. No install step, API key, or internet access is needed.
 
     npm test
     npm start
@@ -26,17 +26,17 @@ The D7 Pump.fun sample was capped at 25 pages. The collector reported over 10,00
 
 ## How CoinGecko API is used
 
-CoinGecko Onchain's global /onchain/pools/megafilter route discovers pools by creation age and DEX. The research then uses token information, pool listings, launchpad details, and daily OHLCV for each mint's earliest observed base-token pool. Four cohort summaries in this release are calculated from the verified capture. The app runs offline and makes no live API requests. See [Methodology](./METHODOLOGY.md) for the endpoints, field definitions, and caveats.
+CoinGecko Onchain's global /onchain/pools/megafilter route discovers pools by creation age and DEX. The research then uses token information, pool listings, launchpad details, and daily OHLCV for each mint's earliest observed base-token pool. The four cohort summaries and their underlying per-mint records in this release are calculated from the verified capture. The app runs offline and makes no live API requests. See [Methodology](./METHODOLOGY.md) for the endpoints, field definitions, and caveats.
 
 Market data is **[Powered by CoinGecko API](https://www.coingecko.com/en/api)**. The dashboard includes the same attribution beside the chart.
 
 ## How Solana is used
 
-The cohort dataset contains Solana token mint and pool observations for Pump.fun and Raydium LaunchLab. Pool age and originating launchpad define the four Solana cohorts, and daily pool OHLCV provides the historical observations. Reserve and holder values describe the source snapshot time. The full research records also include mint addresses, pool-origin evidence, and captured migration destinations. The public dashboard shows verified cohort aggregates. It does not query a Solana RPC node, verify the live chain, or connect a wallet, so the source and limits of those observations remain explicit.
+The cohort dataset contains Solana token mint and pool observations for Pump.fun and Raydium LaunchLab. Pool age and originating launchpad define the four Solana cohorts, and daily pool OHLCV provides the historical observations. The public dashboard includes per-mint origin evidence, captured migration destinations, current snapshot values, and candle charts. Reserve and holder values describe the source snapshot time. It does not query a Solana RPC node, verify the live chain, or connect a wallet, so the source and limits of those observations remain explicit.
 
 ## What we built from 1 December 2026
 
-This is a new project for the Long Tail Analytics entry, begun on 1 December 2026. Work produced a source-snapshot importer and validation, four cohort summaries, daily candle and current-snapshot metrics, a responsive offline dashboard, a static public build, and documentation of sample selection, attribution, and missing-data limits. The earlier Solana Token Analyzer is a separate project. This release uses verified cohort aggregates and makes no live market-data requests.
+This is a new project for the Long Tail Analytics entry, begun on 1 December 2026. Work produced a source-snapshot importer and validation, four cohort summaries, daily candle and current-snapshot metrics, a responsive offline dashboard with mint-level evidence, a static public build, and documentation of sample selection, attribution, and missing-data limits. The earlier Solana Token Analyzer is a separate project. This release uses verified captured records and makes no live market-data requests.
 
 ## Dashboard views
 

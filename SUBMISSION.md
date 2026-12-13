@@ -4,7 +4,7 @@
 
 Solana Launchpad Cohort Lens compares CoinGecko Onchain observations for 1,190 Solana token mints from Pump.fun and Raydium LaunchLab. The dashboard compares four D7 and D30 pool-age groups, displays how recently CoinGecko returned a daily candle, and keeps current reserve, holders, and volume separate from the historical candle counts.
 
-The app builds and runs offline with Node.js 20 or later. The public data file contains cohort aggregates from the verified source snapshot. It includes all four groups and their original counts. Individual mint and candle records are held in the research checkout. See [README](./README.md) and [methodology](./METHODOLOGY.md).
+The app builds and runs offline with Node.js 20 or later. The public data file contains all four verified cohort summaries and the underlying 1,190 mint records, with captured origin/migration evidence, current snapshots, and daily candle series. See [README](./README.md) and [methodology](./METHODOLOGY.md).
 
 ## What we found
 
