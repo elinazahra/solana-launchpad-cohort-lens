@@ -23,8 +23,8 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (contains v1/v2 raw captures and per-mint snapshot records; keep local until publication rights are confirmed or the bundle is rebuilt without those files). Verify its SHA-256 from the downloaded artifact before any approved submission.
-- Aggregate-only public demo candidate: [cohort-lens-public-demo.zip](./release/cohort-lens-public-demo.zip) (static build, methodology, four screenshots, and short preview; excludes per-mint rows/candles). SHA-256: `644566E44651235FFDCBC778940706CCDB498232B301BCAF4B28B7084B147549`.
+- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1/v2 raw captures, normalized snapshot with per-mint records, tests, docs, screenshots, and demo preview). SHA-256: `CB4E6111F054049945372C6B672BEF9FC3CC689AA6B2BAD1A4856BA391BD1C65`. The package was rebuilt from this tree and verified by clean extraction (16/16 tests).
+- Superseded aggregate-only demo candidate: [cohort-lens-public-demo.zip](./release/cohort-lens-public-demo.zip) (kept for history; the live Pages demo now serves the full verified records). SHA-256: `644566E44651235FFDCBC778940706CCDB498232B301BCAF4B28B7084B147549`.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
 - Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
@@ -35,7 +35,7 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 - Mint-level OHLCV chart: [cohort-lens-mint-chart.png](./screenshots/cohort-lens-mint-chart.png)
 - Mint-level origin, migration, OHLCV, and current snapshot evidence: [cohort-lens-evidence.png](./screenshots/cohort-lens-evidence.png)
 - CoinGecko attribution: the app shows a linked “Powered by CoinGecko API” line below the cohort chart, and the README repeats the link beside its four dashboard screenshots.
-- Independent review: OpenCode reviewed the v2 app/data and route safety. The current working tree passes 16/16 tests; rebuilding the release ZIP and verifying an extracted copy are still pending.
+- Independent review: OpenCode reviewed the v2 app/data and route safety. 16/16 tests pass; the release ZIP was regenerated from this tree and verified by clean extraction (16/16 tests inside the archive).
 - Local static preview: the project-path homepage, CSS, JavaScript, cohort summary JSON, and methodology all return HTTP 200. The static summary contains four cohorts and does not require an API key.
 
 ## Submission links
