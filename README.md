@@ -30,6 +30,18 @@ The project uses CoinGecko Onchain pool filters for Solana to establish pool age
 
 Market data is **[Powered by CoinGecko API](https://www.coingecko.com/en/api)**. The dashboard includes the same attribution beside the chart.
 
+## Dashboard views
+
+These desktop and mobile views were captured during development with the same cohort snapshot.
+
+![Four D7 and D30 cohort cards and the desktop section rail](./screenshots/cohort-lens-dashboard.png)
+
+![Mobile dashboard with the section menu and stacked cohort cards](./screenshots/cohort-lens-mobile.png)
+
+![Mobile volume and candle freshness chart with the small D30 LaunchLab cohort marked](./screenshots/cohort-lens-signals.png)
+
 ## Project scope
 
 The cohort dashboard, snapshot importer, metrics, and methodology were built for Long Tail Analytics. The previous Solana Token Analyzer project is separate. The public release builds from the supplied verified cohort aggregates and makes no live market-data requests.
+
+The [submission notes](./SUBMISSION.md) and [walkthrough script](./DEMO_SCRIPT.md) describe the results and demo.
