@@ -2,7 +2,7 @@
 
 This project describes launch-age cohorts using CoinGecko Onchain data. It does not claim historical D7/D30 reserve survival and does not rank token safety or recommend trades.
 
-The GitHub Pages static artifact is built from a whitelisted cohort-summary payload. It presents aggregate metrics and omits individual mint rows and candle arrays; the local Node app reads the full offline snapshot.
+The GitHub Pages static artifact is built from the verified snapshot with a whitelisted field set. It presents cohort summaries together with the per-mint origin, migration, current-snapshot, and daily OHLCV candle records that drive the evidence table and charts; the local Node app reads the same full offline snapshot. The selection, missing-data, and census limits below apply equally to both.
 
 ## Research question
 
@@ -51,6 +51,6 @@ Unknown is never converted to zero. The D7 Pump.fun cap and small D30 LaunchLab 
 
 ## Reproducibility and attribution
 
-The full research checkout keeps the v2 input and the earlier v1 capture. Its importer checks group counts, unique mint addresses, pool-origin evidence, daily candle shape and order, timestamps, candle counts, and OHLC bounds. The public checkout includes the verified cohort aggregates in data/cohorts.json. Its build and tests run offline without an API credential.
+The full research checkout keeps the v2 input and the earlier v1 capture. Its importer checks group counts, unique mint addresses, pool-origin evidence, daily candle shape and order, timestamps, candle counts, and OHLC bounds. The public checkout includes the verified cohort summaries and per-mint records in data/cohorts.json. Its build and tests run offline without an API credential.
 
 **Market data provided by CoinGecko.** Keep this attribution visible in the app, screenshots, and submission. The source selection used `GET /onchain/pools/megafilter` with age filters, then token information, token pool listings, launchpad details, and daily pool OHLCV. The exploratory spike used about 60 read-only calls across 17 mints. The collector did not include a call total for the full 1,190-mint capture, so none is asserted.
