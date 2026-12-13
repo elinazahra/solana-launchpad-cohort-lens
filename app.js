@@ -359,12 +359,20 @@ function createMintChartPanel() {
   const header = document.createElement("div");
   header.className = "mint-chart-heading";
   const title = document.createElement("h3");
+  const controls = document.createElement("div");
+  controls.className = "mint-chart-controls";
   const poolLabel = document.createElement("label");
   poolLabel.textContent = "Pool series";
   const poolSelect = document.createElement("select");
   poolSelect.setAttribute("aria-label", "Select daily OHLCV pool series");
   poolLabel.append(poolSelect);
-  header.append(title, poolLabel);
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "chart-button";
+  closeButton.textContent = "Close chart";
+  closeButton.setAttribute("aria-label", "Close daily OHLCV chart");
+  controls.append(poolLabel, closeButton);
+  header.append(title, controls);
   const note = document.createElement("p");
   note.className = "mint-chart-note";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -459,8 +467,21 @@ function createMintChartPanel() {
     if (currentItem && !panel.hidden && Math.abs(width - previousPanelWidth) > 1) draw();
   });
   chartResizeObserver.observe(panel);
+  function hide(focusOpener) {
+    panel.hidden = true;
+    currentItem = null;
+    panel.dispatchEvent(new CustomEvent("chart-hide", { detail: { focusOpener: Boolean(focusOpener) } }));
+  }
+  closeButton.addEventListener("click", () => hide(true));
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      event.preventDefault();
+      hide(true);
+    }
+  });
   return {
     element: panel,
+    hide,
     show(item) {
       currentItem = item;
       poolSelect.replaceChildren();
@@ -487,6 +508,16 @@ function makeEvidenceTable(cohort) {
   wrapper.className = "evidence-scroll";
   wrapper.id = "mint-evidence-table";
   const chartPanel = createMintChartPanel();
+  const chartPanelId = "mint-chart-" + String(cohort.cohortId ?? "cohort").replace(/[^a-zA-Z0-9_-]/g, "-");
+  chartPanel.element.id = chartPanelId;
+  let activeChartButton = null;
+  chartPanel.element.addEventListener("chart-hide", event => {
+    if (!activeChartButton) return;
+    activeChartButton.textContent = "View OHLCV";
+    activeChartButton.setAttribute("aria-expanded", "false");
+    if (event.detail?.focusOpener) activeChartButton.focus();
+    activeChartButton = null;
+  });
   const table = document.createElement("table");
   const head = document.createElement("thead");
   const header = document.createElement("tr");
@@ -537,8 +568,21 @@ function makeEvidenceTable(cohort) {
     chartButton.className = "chart-button";
     chartButton.textContent = "View OHLCV";
     chartButton.setAttribute("aria-label", `View daily OHLCV chart for ${item.mint}`);
+    chartButton.setAttribute("aria-controls", chartPanelId);
+    chartButton.setAttribute("aria-expanded", "false");
     chartButton.disabled = !item.dailyOhlcv?.earliestPool?.candles?.length;
-    chartButton.addEventListener("click", () => chartPanel.show(item));
+    chartButton.addEventListener("click", () => {
+      if (activeChartButton === chartButton) {
+        chartPanel.hide(true);
+        return;
+      }
+      if (activeChartButton) chartPanel.hide(false);
+      activeChartButton = chartButton;
+      chartButton.textContent = "Hide OHLCV";
+      chartButton.setAttribute("aria-label", `Hide daily OHLCV chart for ${item.mint}`);
+      chartButton.setAttribute("aria-expanded", "true");
+      chartPanel.show(item);
+    });
     chartCell.append(chartButton);
     row.append(chartCell);
 
