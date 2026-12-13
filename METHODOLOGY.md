@@ -2,7 +2,7 @@
 
 This project describes launch-age cohorts using CoinGecko Onchain data. It does not claim historical D7/D30 reserve survival and does not rank token safety or recommend trades.
 
-The GitHub Pages static artifact is built from a whitelisted cohort-summary payload. It presents aggregate metrics and omits individual mint rows and candle arrays; the local Node app reads the full offline snapshot.
+The GitHub Pages static artifact is built from the verified snapshot with a whitelisted field set. It presents cohort summaries together with the per-mint origin, migration, current-snapshot, and daily OHLCV candle records that drive the evidence table and charts; the local Node app reads the same full offline snapshot. The selection, missing-data, and census limits below apply equally to both.
 
 ## Research question
 

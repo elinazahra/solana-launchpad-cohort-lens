@@ -14,7 +14,7 @@ npm.cmd start
 
 Open <http://127.0.0.1:4173>. The local app reads the checked-in snapshot and makes no live CoinGecko requests. `npm.cmd run import:snapshot` deterministically regenerates the normalized manifest from the raw capture.
 
-For a hosted Node runtime, set `HOST=0.0.0.0` and use the platform-provided `PORT`. The local server still reads the full bundled snapshot. To build the public static demo, run `npm.cmd run build:static`; it includes verified cohort-level aggregates, methodology, and relative asset paths for a GitHub Pages project URL. It omits per-mint rows and candle series. Run `npm.cmd run preview:static` to check that build locally. The GitHub Pages workflow is `.github/workflows/pages.yml`. `.env.example` documents that no secret is required; environment files are not loaded by the app.
+For a hosted Node runtime, set `HOST=0.0.0.0` and use the platform-provided `PORT`. The local server still reads the full bundled snapshot. To build the public static demo, run `npm.cmd run build:static`; it includes the verified cohort summaries, the per-mint records, methodology, and relative asset paths for a GitHub Pages project URL. Run `npm.cmd run preview:static` to check that build locally. The GitHub Pages workflow is `.github/workflows/pages.yml`. `.env.example` documents that no secret is required; environment files are not loaded by the app.
 
 ## Snapshot and cohort limits
 
@@ -35,7 +35,7 @@ The collection used CoinGecko Onchain's global `GET /onchain/pools/megafilter` r
 
 A small exploratory spike tested 17 mints with about 60 read-only calls. Muse captured the 1,190-mint snapshot in its authorized environment. The delivered snapshot does not include the full capture's API call count, so none is estimated. The app and importer do not call CoinGecko, and no credential is needed to run the project. **Market data provided by CoinGecko.** Attribution is visible in the app and must remain in screenshots and any demo.
 
-The local Node app reads the complete offline snapshot. The public static build emits only a whitelisted set of cohort-level aggregates; individual mint rows and candle series are omitted.
+The local Node app reads the complete offline snapshot. The public static build emits the verified cohort summaries together with the per-mint origin, migration, current-snapshot, and daily OHLCV records; no mint rows or candle series are omitted.
 
 ## How Solana is used
 
@@ -49,7 +49,7 @@ Since the project began on 1 December 2026, the work has produced a separate coh
 
 A short captioned WebM previews the overview, cohort signals, chart, desktop comparison, and 390 px mobile cards: [Cohort Lens preview](./demo/cohort-lens-preview.webm). The three-minute walkthrough script remains in [DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
 
-Live demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/ (GitHub Pages, published from the public-release branch).
+Live demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/ (GitHub Pages). The source is maintained on the public-release branch; the site is deployed from the gh-pages branch root.
 
 ## Dashboard screenshots
 
