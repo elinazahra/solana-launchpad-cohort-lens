@@ -19,4 +19,11 @@ The D7 Pump.fun group is a bounded sample and can reflect API ordering. The othe
 - [Demo walkthrough script](./DEMO_SCRIPT.md)
 - [Market data powered by CoinGecko API](https://www.coingecko.com/en/api), also linked below the dashboard chart
 
-The public repository, live dashboard URL, and recorded walkthrough URL still need verification before submission.
+## Public release
+
+- Source and methodology: [GitHub repository](https://github.com/elinazahra/solana-launchpad-cohort-lens/tree/public-release)
+- Live offline dashboard: [GitHub Pages demo](https://elinazahra.github.io/solana-launchpad-cohort-lens/)
+- Screenshots: [desktop dashboard](./screenshots/cohort-lens-dashboard.png), [mobile dashboard](./screenshots/cohort-lens-mobile.png), and [cohort signals](./screenshots/cohort-lens-signals.png)
+- Walkthrough: [script](./DEMO_SCRIPT.md). The separate recorded video walkthrough still needs to be supplied to the bounty submission.
+
+The app is public and live. The bounty submission has not been sent.
