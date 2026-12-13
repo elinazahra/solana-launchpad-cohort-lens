@@ -12,9 +12,9 @@ npm.cmd run import:snapshot
 npm.cmd start
 ```
 
-Open <http://127.0.0.1:4173>. The app reads the checked-in snapshot and makes no live CoinGecko requests. `npm.cmd run import:snapshot` deterministically regenerates the normalized manifest from the raw capture.
+Open <http://127.0.0.1:4173>. The local app reads the checked-in snapshot and makes no live CoinGecko requests. `npm.cmd run import:snapshot` deterministically regenerates the normalized manifest from the raw capture.
 
-For a hosted Node runtime, set `HOST=0.0.0.0` and use the platform-provided `PORT`. The server still reads only the bundled snapshot. A static-only host needs an API route or a static-data adapter because the app loads `/api/cohorts` and `/api/health` from the same origin. `.env.example` documents that no secret is required; environment files are not loaded by the app.
+For a hosted Node runtime, set `HOST=0.0.0.0` and use the platform-provided `PORT`. The local server still reads the full bundled snapshot. To build the public static demo, run `npm.cmd run build:static`; it includes verified cohort-level aggregates, methodology, and relative asset paths for a GitHub Pages project URL. It omits per-mint rows and candle series. Run `npm.cmd run preview:static` to check that build locally. The GitHub Pages workflow is `.github/workflows/pages.yml`. `.env.example` documents that no secret is required; environment files are not loaded by the app.
 
 ## Snapshot and cohort limits
 
@@ -35,6 +35,8 @@ The collection used CoinGecko Onchain's global `GET /onchain/pools/megafilter` r
 
 A small exploratory spike tested 17 mints with about 60 read-only calls. Muse captured the 1,190-mint snapshot in its authorized environment. The delivered snapshot does not include the full capture's API call count, so none is estimated. The app and importer do not call CoinGecko, and no credential is needed to run the project. **Market data provided by CoinGecko.** Attribution is visible in the app and must remain in screenshots and any demo.
 
+The local Node app reads the complete offline snapshot. The public static build emits only a whitelisted set of cohort-level aggregates; individual mint rows and candle series are omitted.
+
 ## How Solana is used
 
 The cohorts contain Solana token mints and pools associated with Pump.fun and Raydium LaunchLab. The app preserves mint and pool addresses, DEX, pool creation time, origin evidence, migration fields, and Solscan links so reviewers can inspect the referenced Solana assets. The project does not query an RPC node, connect a wallet, sign transactions, or independently verify chain state; the displayed market and pool observations come from CoinGecko Onchain and retain that source attribution.
@@ -47,7 +49,11 @@ Since the project began on 1 December 2026, the work has produced a separate coh
 
 A short captioned WebM previews the overview, cohort signals, chart, desktop comparison, and 390 px mobile cards: [Cohort Lens preview](./demo/cohort-lens-preview.webm). The three-minute walkthrough script remains in [DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
 
+Live demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/ (GitHub Pages, published from the public-release branch).
+
 ## Dashboard screenshots
+
+Market data in these views is **[Powered by CoinGecko API](https://www.coingecko.com/en/api)**; the live dashboard also links this attribution beside its cohort chart.
 
 The desktop section rail stays visible while scrolling. The 11-column comparison table fits the 1,112 px content area at a 1,357 px viewport; at 390 px it becomes readable metric cards with no page-level horizontal overflow. The navigation becomes a drawer, and the 498-row Pump.fun D7 evidence table stays collapsed until expanded. These screenshots use the current snapshot and responsive layout.
 
@@ -55,21 +61,15 @@ The desktop section rail stays visible while scrolling. The 11-column comparison
 
 ![Cohort Lens desktop dashboard with sticky section navigation](./screenshots/cohort-lens-dashboard.png)
 
-### Mobile layout and navigation drawer
+### Mobile layout
 
 ![Cohort Lens at a 390 px mobile viewport](./screenshots/cohort-lens-mobile.png)
-
-![Cohort Lens section navigation drawer at a 390 px viewport](./screenshots/cohort-lens-mobile-drawer.png)
 
 ### Cohort signals and comparison
 
 ![Observed volume and source freshness across four cohorts](./screenshots/cohort-lens-signals.png)
 
-![Descriptive cohort comparison chart](./screenshots/cohort-lens-chart.png)
-
 ![Eleven-column launchpad comparison at desktop width without horizontal scrolling](./screenshots/cohort-lens-comparison.png)
-
-![Launchpad comparison adapted into metric cards on a 390 px screen](./screenshots/cohort-lens-mobile-comparison.png)
 
 ## Reuse and project separation
 

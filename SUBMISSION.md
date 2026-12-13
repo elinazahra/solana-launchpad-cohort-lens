@@ -3,7 +3,7 @@
 **Project:** Solana Launchpad Cohort Lens
 **Track:** Long Tail Analytics
 **Submission deadline:** 15 December 2026, 23:59 UTC
-**Status:** v2 daily-candle release candidate has passed a 390px mobile viewport and drawer check, desktop section-scroll test, and clean extracted-bundle test. The dashboard now has a sticky desktop rail, mobile drawer, and scrollspy; the comparison table fits the 1,112 px desktop content area and adapts into labeled metric cards at 390 px. Refreshed screenshots cover the overview, mobile layout, signals, chart, and comparison table. A captioned 14-second WebM visual preview is included; public demo hosting and the Superteam Earn submission remain pending. The full three-minute walkthrough script is included.
+**Status:** The public dashboard is live on GitHub Pages (https://elinazahra.github.io/solana-launchpad-cohort-lens/) and the public source is on the public-release branch. The dashboard gate passes: the local app and static build work offline from the CoinGecko snapshot, the Solana cohort context is visible, attribution links beside the chart, and 16/16 tests pass. The Superteam Earn submission is pending.
 
 ## Project summary
 
@@ -23,9 +23,10 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 
 ## Release evidence checklist
 
-- Offline release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (source, v1 and v2 raw captures, normalized snapshot, tests, docs, screenshots, and the captioned WebM preview; excludes `.git` and `node_modules`). Verify its SHA-256 from the downloaded artifact before submission.
+- Offline full-data release bundle: [cohort-lens-submission.zip](./release/cohort-lens-submission.zip) (contains v1/v2 raw captures and per-mint snapshot records; keep local until publication rights are confirmed or the bundle is rebuilt without those files). Verify its SHA-256 from the downloaded artifact before any approved submission.
+- Aggregate-only public demo candidate: [cohort-lens-public-demo.zip](./release/cohort-lens-public-demo.zip) (static build, methodology, four screenshots, and short preview; excludes per-mint rows/candles). SHA-256: `644566E44651235FFDCBC778940706CCDB498232B301BCAF4B28B7084B147549`.
 - Public repository: [elinazahra/solana-launchpad-cohort-lens](https://github.com/elinazahra/solana-launchpad-cohort-lens)
-- Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo hosting remains pending.
+- Recorded visual preview: [cohort-lens-preview.webm](./demo/cohort-lens-preview.webm) (14 seconds; five captioned views). Public demo: https://elinazahra.github.io/solana-launchpad-cohort-lens/
 - Dashboard overview: [cohort-lens-dashboard.png](./screenshots/cohort-lens-dashboard.png)
 - Mobile viewport (390px) layout and navigation drawer: [cohort-lens-mobile.png](./screenshots/cohort-lens-mobile.png), [cohort-lens-mobile-drawer.png](./screenshots/cohort-lens-mobile-drawer.png)
 - Cohort signal bars and low-n treatment: [cohort-lens-signals.png](./screenshots/cohort-lens-signals.png)
@@ -33,15 +34,15 @@ See [METHODOLOGY.md](./METHODOLOGY.md), [data/SCHEMA.md](./data/SCHEMA.md), and 
 - Responsive launchpad comparison: [desktop](./screenshots/cohort-lens-comparison.png), [mobile cards](./screenshots/cohort-lens-mobile-comparison.png)
 - Mint-level OHLCV chart: [cohort-lens-mint-chart.png](./screenshots/cohort-lens-mint-chart.png)
 - Mint-level origin, migration, OHLCV, and current snapshot evidence: [cohort-lens-evidence.png](./screenshots/cohort-lens-evidence.png)
-- CoinGecko attribution in the app footer: [cohort-lens-attribution.png](./screenshots/cohort-lens-attribution.png)
-- Independent review: Muse checked dashboard values against the cohort rows and chart; OpenCode reviewed the v2 app/data and independently verified a clean extracted bundle. The refreshed screenshots now match the live v2 metrics; this bundle is also verified below.
-- Clean offline run and test result: verified from the rebuilt extracted bundle; 15/15 tests pass and no API key is required.
-- Local API smoke: `/api/health` and `/api/cohorts` return 200 from the v2 manifest; browser shows 4 cohorts, 1,190 mints, and 5,306 candles.
+- CoinGecko attribution: the app shows a linked “Powered by CoinGecko API” line below the cohort chart, and the README repeats the link beside its four dashboard screenshots.
+- Independent review: OpenCode reviewed the v2 app/data and route safety. The current working tree passes 16/16 tests; rebuilding the release ZIP and verifying an extracted copy are still pending.
+- Local static preview: the project-path homepage, CSS, JavaScript, cohort summary JSON, and methodology all return HTTP 200. The static summary contains four cohorts and does not require an API key.
 
 ## Submission links
 
 - Local package: `release/cohort-lens-submission.zip`
 - Repository: https://github.com/elinazahra/solana-launchpad-cohort-lens
+- Public source branch: https://github.com/elinazahra/solana-launchpad-cohort-lens/tree/public-release
 - Demo preview: `demo/cohort-lens-preview.webm`
-- Public demo link: pending
+- Public demo link: https://elinazahra.github.io/solana-launchpad-cohort-lens/
 - Bounty submission: pending

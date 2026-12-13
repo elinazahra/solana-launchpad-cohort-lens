@@ -5,6 +5,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "import:snapshot": "node scripts/import-muse-snapshot.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "preview:static": "node scripts/preview-static.mjs",
     "start": "node server.mjs",
     "test": "node --test"
   }

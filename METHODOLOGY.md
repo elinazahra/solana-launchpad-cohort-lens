@@ -2,6 +2,8 @@
 
 This project describes launch-age cohorts using CoinGecko Onchain data. It does not claim historical D7/D30 reserve survival and does not rank token safety or recommend trades.
 
+The GitHub Pages static artifact is built from a whitelisted cohort-summary payload. It presents aggregate metrics and omits individual mint rows and candle arrays; the local Node app reads the full offline snapshot.
+
 ## Research question
 
 What OHLCV candle-record counts, latest-record recency, and reported volume are present for Pump.fun and Raydium LaunchLab mints in selected launch-age windows, and what do reserve, holder, and 24-hour-volume fields show at the time of the snapshot?

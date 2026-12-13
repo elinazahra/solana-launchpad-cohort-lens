@@ -1,13 +1,18 @@
 const health = document.querySelector("#health");
 const updated = document.querySelector("#updated");
+const sidebarSnapshotState = document.querySelector("#sidebarSnapshotState");
+const sidebarSnapshotTime = document.querySelector("#sidebarSnapshotTime");
 const snapshotVersion = document.querySelector("#snapshotVersion");
 const candleCount = document.querySelector("#candleCount");
 const count = document.querySelector("#count");
 const rows = document.querySelector("#rows");
 const details = document.querySelector("#details");
+const evidenceSection = document.querySelector("#evidence");
 const signals = document.querySelector("#signals");
 const conclusions = document.querySelector("#conclusions");
 const soWhat = document.querySelector("#soWhat");
+const soWhatDetails = document.querySelector("#soWhatDetails");
+const evidenceSummary = document.querySelector("#evidenceSummary");
 const cohortChart = document.querySelector("#cohortChart");
 const notice = document.querySelector("#notice");
 const noticeText = document.querySelector("#noticeText");
@@ -38,7 +43,7 @@ navScrim.addEventListener("click", () => setDrawerOpen(false));
 sectionNav.querySelectorAll("a[href^='#']").forEach(link => {
   link.addEventListener("click", () => {
     setActiveSection(link.hash.slice(1));
-    if (window.matchMedia("(max-width: 1355px)").matches) setDrawerOpen(false);
+    if (document.body.classList.contains("nav-open")) setDrawerOpen(false);
   });
 });
 document.addEventListener("keydown", event => {
@@ -49,7 +54,7 @@ const navSections = [...sectionNav.querySelectorAll("a[href^='#']")]
   .map(link => document.querySelector(link.hash))
   .filter(Boolean);
 function updateActiveFromViewport() {
-  const line = window.innerHeight * 0.28;
+  const line = window.innerHeight * 0.16;
   let active = navSections[0];
   for (const section of navSections) {
     if (section.getBoundingClientRect().top <= line) active = section;
@@ -99,9 +104,9 @@ function addressLink(address, kind) {
   return link;
 }
 
-function signalMetric(label, rate, count, sampleSize) {
+function signalMetric(label, rate, count, sampleSize, metricType) {
   const metric = document.createElement("div");
-  metric.className = "signal-metric";
+  metric.className = "signal-metric " + metricType;
   const title = document.createElement("div");
   title.className = "signal-title";
   const name = document.createElement("span");
@@ -126,13 +131,21 @@ function renderSignals(cohorts) {
   signals.replaceChildren(...cohorts.filter(cohort => cohort.dataStatus === "valid").map(cohort => {
     const card = document.createElement("article");
     card.className = "signal-card" + (cohort.totalTokens < 30 ? " low-sample" : "");
+    card.dataset.horizon = String(cohort.horizonDays);
     const title = document.createElement("h3");
-    title.textContent = (cohort.launchpadName ?? cohort.launchpadId) + " · D" + cohort.horizonDays;
+    title.className = "signal-card-title";
+    const launchpad = document.createElement("span");
+    launchpad.className = "signal-launchpad";
+    launchpad.textContent = cohort.launchpadName ?? cohort.launchpadId;
+    const horizon = document.createElement("span");
+    horizon.className = "signal-horizon";
+    horizon.textContent = "D" + cohort.horizonDays;
+    title.append(launchpad, horizon);
     const sample = document.createElement("p");
     sample.textContent = (cohort.captureStatus === "sample" ? "Bounded sample" : "Collector-reported census") + " · n=" + number(cohort.totalTokens) + (cohort.totalTokens < 30 ? " · small group" : "");
     card.append(title, sample,
-      signalMetric("Origin-pool 24h volume > $0", cohort.snapshotSummary.volume24hPositiveRate, cohort.snapshotSummary.volume24hPositiveCount, cohort.snapshotSummary.volume24hSampleSize),
-      signalMetric("Latest origin-pool candle < 24h", cohort.snapshotSummary.lastCandleWithin24hRate, cohort.snapshotSummary.lastCandleWithin24hCount, cohort.snapshotSummary.lastCandleRecencySampleSize));
+      signalMetric("Origin-pool 24h volume > $0", cohort.snapshotSummary.volume24hPositiveRate, cohort.snapshotSummary.volume24hPositiveCount, cohort.snapshotSummary.volume24hSampleSize, "volume-metric"),
+      signalMetric("Latest origin-pool candle < 24h", cohort.snapshotSummary.lastCandleWithin24hRate, cohort.snapshotSummary.lastCandleWithin24hCount, cohort.snapshotSummary.lastCandleRecencySampleSize, "freshness-metric"));
     return card;
   }));
 }
@@ -143,24 +156,35 @@ function renderConclusions(cohorts) {
     const card = document.createElement("article");
     card.className = "conclusion-card" + (cohort.totalTokens < 30 ? " low-sample" : "");
     const title = document.createElement("h3");
-    title.textContent = `${cohort.launchpadName ?? cohort.launchpadId} · D${cohort.horizonDays}`;
+    title.textContent = (cohort.launchpadName ?? cohort.launchpadId) + " · D" + cohort.horizonDays;
     const coverage = document.createElement("strong");
-    coverage.textContent = `${number(metrics.mintsWithAnyCandle)} of ${number(metrics.mintHistorySampleSize)} mints have at least one returned origin-pool candle`;
+    coverage.textContent = number(metrics.mintsWithAnyCandle) + " / " + number(metrics.mintHistorySampleSize);
+    const label = document.createElement("p");
+    label.className = "coverage-label";
+    label.textContent = "mints with returned candles";
+    const depth = document.createElement("p");
+    depth.className = "history-depth";
+    depth.textContent = "Median " + number(metrics.medianCandleDaysPerMint) + " returned dates per mint";
     const detail = document.createElement("p");
-    detail.textContent = `Median ${number(metrics.medianCandleDaysPerMint)} candle-bearing dates per mint (range ${number(metrics.minCandleDaysPerMint)}–${number(metrics.maxCandleDaysPerMint)}); ${number(metrics.totalCandleDays)} returned candles across the group.`;
+    detail.textContent = "Median " + number(metrics.medianCandleDaysPerMint) + " candle-bearing dates per mint (range " + number(metrics.minCandleDaysPerMint) + "–" + number(metrics.maxCandleDaysPerMint) + "); " + number(metrics.totalCandleDays) + " returned candles across the group.";
     const caveat = document.createElement("small");
     caveat.textContent = cohort.totalTokens < 30
       ? "Small group (n=7); its comparisons are especially uncertain. Missing dates are unknown, not confirmed inactive."
       : "These count returned daily records, not continuous activity or retention. Missing dates are unknown, not confirmed inactive.";
-    card.append(title, coverage, detail, caveat);
+    const notes = document.createElement("details");
+    notes.className = "cohort-notes";
+    const summary = document.createElement("summary");
+    summary.textContent = "Cohort details";
+    notes.append(summary, detail, caveat);
+    card.append(title, coverage, label, depth, notes);
     return card;
   }));
 }
-
 function renderSoWhat(cohorts) {
   const valid = cohorts.filter(cohort => cohort.dataStatus === "valid");
   if (!valid.length) {
     soWhat.textContent = "No valid cohorts are available for a conclusion.";
+    soWhatDetails.textContent = soWhat.textContent;
     return;
   }
   const totalMints = valid.reduce((sum, cohort) => sum + (Number(cohort.totalTokens) || 0), 0);
@@ -192,30 +216,42 @@ function renderSoWhat(cohorts) {
     ? `All ${number(totalMints)} included mints have at least one returned earliest-pool candle.`
     : `${number(mintsWithCandles)} of ${number(totalMints)} included mints have at least one returned earliest-pool candle.`;
   const comparisonLimit = caveats.length ? ` ${caveats.join(" ")}` : "";
-  soWhat.textContent = `${coverage} Median returned candle-bearing dates per mint by cohort: ${cohortSummaries.join("; ")}. These records describe available source history, not continuous trading or token survival. Missing dates are unknown. ${volumeFinding}${comparisonLimit} The data do not establish which launchpad performs better.`;
+  const volumeRates = volumeCohorts.map(cohort => cohort.rate);
+  const volumeRange = volumeRates.length
+    ? `${percent(Math.min(...volumeRates))} to ${percent(Math.max(...volumeRates))}`
+    : "unknown";
+  soWhatDetails.textContent = `${coverage} Median returned candle-bearing dates per mint by cohort: ${cohortSummaries.join("; ")}. These records describe available source history, not continuous trading or token survival. Missing dates are unknown. ${volumeFinding}${comparisonLimit} The data do not establish which launchpad performs better.`;
+  soWhat.textContent = `${number(mintsWithCandles)} of ${number(totalMints)} included mints have at least one returned origin-pool daily candle. Positive 24-hour volume shares range from ${volumeRange}; these are descriptive snapshot measures, not survival or performance scores.`;
 }
 
+let chartCohorts = [];
+let previousChartWidth = 0;
 function renderChart(cohorts) {
+  chartCohorts = cohorts;
   const ns = "http://www.w3.org/2000/svg";
   cohortChart.replaceChildren();
   cohortChart.setAttribute("aria-label", "Cohort comparison of positive origin-pool volume and latest candle freshness");
   const valid = cohorts.filter(cohort => cohort.dataStatus === "valid");
-  const chartWidth = 900;
-  const left = 170;
-  const barWidth = 620;
-  const rowHeight = 49;
+  const chartWidth = Math.max(280, Math.round(cohortChart.parentElement.clientWidth || 900));
+  const compact = chartWidth < 560;
+  const left = 10;
+  const valueSpace = compact ? 52 : 68;
+  const barWidth = Math.max(80, chartWidth - left - valueSpace);
+  const rowHeight = compact ? 68 : 58;
   const make = (tag, attrs, textContent) => {
     const element = document.createElementNS(ns, tag);
     for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, String(value));
     if (textContent !== undefined) element.textContent = textContent;
     return element;
   };
-  cohortChart.append(make("line", { x1: left, y1: 15, x2: left, y2: 220, stroke: "#52647d", "stroke-width": 1 }));
-  cohortChart.append(make("line", { x1: left + barWidth, y1: 15, x2: left + barWidth, y2: 220, stroke: "#52647d", "stroke-width": 1 }));
-  cohortChart.append(make("text", { x: left, y: 11, fill: "#94a3b8", "font-size": 11 }, "0%"));
-  cohortChart.append(make("text", { x: left + barWidth - 20, y: 11, fill: "#94a3b8", "font-size": 11 }, "100%"));
+  const chartBottom = Math.max(250, 31 + valid.length * rowHeight + 20);
+  for (const tick of [0, 25, 50, 75, 100]) {
+    const x = left + barWidth * tick / 100;
+    const anchor = tick === 0 ? "start" : tick === 100 ? "end" : "middle";
+    cohortChart.append(make("text", { x, y: 11, fill: "#94a3b8", "font-size": compact ? 9 : 10, "text-anchor": anchor }, tick + "%"));
+  }
   valid.forEach((cohort, index) => {
-    const y = 27 + index * rowHeight;
+    const y = 31 + index * rowHeight;
     const label = `${cohort.launchpadName ?? cohort.launchpadId} · D${cohort.horizonDays}`;
     const low = cohort.totalTokens < 30;
     cohortChart.append(make("text", { x: 0, y, fill: low ? "#f4d27c" : "#edf2fa", "font-size": 12, "font-weight": low ? 700 : 500 }, label + (low ? " · low n" : "")));
@@ -223,15 +259,36 @@ function renderChart(cohorts) {
     const freshnessRate = Number(cohort.snapshotSummary?.lastCandleWithin24hRate);
     const volumeWidth = Number.isFinite(volumeRate) ? Math.max(0, Math.min(1, volumeRate)) * barWidth : 0;
     const freshnessWidth = Number.isFinite(freshnessRate) ? Math.max(0, Math.min(1, freshnessRate)) * barWidth : 0;
-    cohortChart.append(make("rect", { x: left, y: y + 7, width: barWidth, height: 8, rx: 4, fill: "#263347" }));
-    cohortChart.append(make("rect", { x: left, y: y + 7, width: volumeWidth, height: 8, rx: 4, fill: "#71e0ba" }));
-    cohortChart.append(make("rect", { x: left, y: y + 20, width: barWidth, height: 8, rx: 4, fill: "#263347" }));
-    cohortChart.append(make("rect", { x: left, y: y + 20, width: freshnessWidth, height: 8, rx: 4, fill: "#8aa8ff" }));
-    cohortChart.append(make("text", { x: left + barWidth + 9, y: y + 15, fill: "#71e0ba", "font-size": 11 }, percent(volumeRate)));
-    cohortChart.append(make("text", { x: left + barWidth + 9, y: y + 28, fill: "#8aa8ff", "font-size": 11 }, percent(freshnessRate)));
+    const firstBarY = y + 12;
+    const secondBarY = y + 26;
+    const volumeTooltip = `${label}: positive origin-pool 24h volume ${percent(volumeRate)} (${number(cohort.snapshotSummary?.volume24hPositiveCount)} / ${number(cohort.snapshotSummary?.volume24hSampleSize)} mints)`;
+    const freshnessTooltip = `${label}: latest origin-pool candle under 24h ${percent(freshnessRate)} (${number(cohort.snapshotSummary?.lastCandleWithin24hCount)} / ${number(cohort.snapshotSummary?.lastCandleRecencySampleSize)} mints)`;
+    cohortChart.append(make("rect", { x: left, y: firstBarY, width: barWidth, height: 8, rx: 4, fill: "#263347" }));
+    cohortChart.append(make("rect", { x: left, y: secondBarY, width: barWidth, height: 8, rx: 4, fill: "#263347" }));
+    for (const tick of [25, 50, 75]) {
+      const x = left + barWidth * tick / 100;
+      cohortChart.append(make("line", { x1: x, y1: firstBarY - 1, x2: x, y2: secondBarY + 9, stroke: "#63738a", "stroke-width": 1, "stroke-dasharray": "2 4", "stroke-opacity": .45 }));
+    }
+    const volumeBar = make("rect", { x: left, y: firstBarY, width: volumeWidth, height: 8, rx: 4, fill: "#71e0ba", "aria-label": volumeTooltip });
+    volumeBar.append(make("title", {}, volumeTooltip));
+    cohortChart.append(volumeBar);
+    const freshnessBar = make("rect", { x: left, y: secondBarY, width: freshnessWidth, height: 8, rx: 4, fill: "#8aa8ff", "aria-label": freshnessTooltip });
+    freshnessBar.append(make("title", {}, freshnessTooltip));
+    cohortChart.append(freshnessBar);
+    cohortChart.append(make("text", { x: left + volumeWidth + 5, y: firstBarY + 7, fill: "#71e0ba", "font-size": compact ? 10 : 11 }, percent(volumeRate)));
+    cohortChart.append(make("text", { x: left + freshnessWidth + 5, y: secondBarY + 7, fill: "#8aa8ff", "font-size": compact ? 10 : 11 }, percent(freshnessRate)));
   });
-  cohortChart.setAttribute("viewBox", `0 0 ${chartWidth} ${Math.max(250, 27 + valid.length * rowHeight + 10)}`);
+  cohortChart.setAttribute("viewBox", `0 0 ${chartWidth} ${chartBottom}`);
 }
+
+const chartResizeObserver = new ResizeObserver(() => {
+  const width = Math.round(cohortChart.parentElement.clientWidth);
+  if (chartCohorts.length && Math.abs(width - previousChartWidth) > 1) {
+    previousChartWidth = width;
+    renderChart(chartCohorts);
+  }
+});
+chartResizeObserver.observe(cohortChart.parentElement);
 
 function renderCohort(cohort) {
   const row = document.createElement("tr");
@@ -302,12 +359,20 @@ function createMintChartPanel() {
   const header = document.createElement("div");
   header.className = "mint-chart-heading";
   const title = document.createElement("h3");
+  const controls = document.createElement("div");
+  controls.className = "mint-chart-controls";
   const poolLabel = document.createElement("label");
   poolLabel.textContent = "Pool series";
   const poolSelect = document.createElement("select");
   poolSelect.setAttribute("aria-label", "Select daily OHLCV pool series");
   poolLabel.append(poolSelect);
-  header.append(title, poolLabel);
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "chart-button";
+  closeButton.textContent = "Close chart";
+  closeButton.setAttribute("aria-label", "Close daily OHLCV chart");
+  controls.append(poolLabel, closeButton);
+  header.append(title, controls);
   const note = document.createElement("p");
   note.className = "mint-chart-note";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -319,7 +384,9 @@ function createMintChartPanel() {
   panel.append(header, note, svg, legend);
 
   let currentItem = null;
+  let previousPanelWidth = 0;
   function draw() {
+    previousPanelWidth = Math.round(panel.clientWidth);
     svg.replaceChildren();
     const selected = poolSelect.value;
     const pool = selected === "mainPool" ? currentItem?.dailyOhlcv?.mainPool : currentItem?.dailyOhlcv?.earliestPool;
@@ -336,8 +403,10 @@ function createMintChartPanel() {
     note.textContent = `${poolName} · ${pool.poolAddress} · ${new Date(candles[0].timestamp).toISOString().slice(0, 10)} to ${new Date(candles.at(-1).timestamp).toISOString().slice(0, 10)}. Dates without a returned candle are unknown.`;
     svg.setAttribute("aria-label", `Daily OHLC and USD volume for ${currentItem.mint}, ${poolName}`);
 
-    const left = 88;
-    const right = 888;
+    const chartWidth = Math.max(240, Math.round(svg.parentElement.clientWidth || 920));
+    svg.setAttribute("viewBox", `0 0 ${chartWidth} 380`);
+    const left = Math.min(88, Math.max(72, Math.round(chartWidth * 0.32)));
+    const right = chartWidth - 16;
     const top = 28;
     const priceBottom = 235;
     const volumeTop = 276;
@@ -393,8 +462,26 @@ function createMintChartPanel() {
   }
 
   poolSelect.addEventListener("change", draw);
+  const chartResizeObserver = new ResizeObserver(() => {
+    const width = Math.round(panel.clientWidth);
+    if (currentItem && !panel.hidden && Math.abs(width - previousPanelWidth) > 1) draw();
+  });
+  chartResizeObserver.observe(panel);
+  function hide(focusOpener) {
+    panel.hidden = true;
+    currentItem = null;
+    panel.dispatchEvent(new CustomEvent("chart-hide", { detail: { focusOpener: Boolean(focusOpener) } }));
+  }
+  closeButton.addEventListener("click", () => hide(true));
+  panel.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !panel.hidden) {
+      event.preventDefault();
+      hide(true);
+    }
+  });
   return {
     element: panel,
+    hide,
     show(item) {
       currentItem = item;
       poolSelect.replaceChildren();
@@ -421,10 +508,21 @@ function makeEvidenceTable(cohort) {
   wrapper.className = "evidence-scroll";
   wrapper.id = "mint-evidence-table";
   const chartPanel = createMintChartPanel();
+  const chartPanelId = "mint-chart-" + String(cohort.cohortId ?? "cohort").replace(/[^a-zA-Z0-9_-]/g, "-");
+  chartPanel.element.id = chartPanelId;
+  let activeChartButton = null;
+  chartPanel.element.addEventListener("chart-hide", event => {
+    if (!activeChartButton) return;
+    activeChartButton.textContent = "View OHLCV";
+    activeChartButton.setAttribute("aria-expanded", "false");
+    if (event.detail?.focusOpener) activeChartButton.focus();
+    activeChartButton = null;
+  });
   const table = document.createElement("table");
   const head = document.createElement("thead");
   const header = document.createElement("tr");
-  ["Solana mint · explorer", "Mint chart", "Earliest base-token pool · explorer", "Migration evidence", "Daily OHLCV summary", "Current snapshot"].forEach(label => {
+  const evidenceLabels = ["Solana mint · explorer", "Mint chart", "Earliest base-token pool · explorer", "Migration evidence", "Daily OHLCV summary", "Current snapshot"];
+  evidenceLabels.forEach(label => {
     const th = document.createElement("th");
     th.textContent = label;
     header.append(th);
@@ -470,8 +568,21 @@ function makeEvidenceTable(cohort) {
     chartButton.className = "chart-button";
     chartButton.textContent = "View OHLCV";
     chartButton.setAttribute("aria-label", `View daily OHLCV chart for ${item.mint}`);
+    chartButton.setAttribute("aria-controls", chartPanelId);
+    chartButton.setAttribute("aria-expanded", "false");
     chartButton.disabled = !item.dailyOhlcv?.earliestPool?.candles?.length;
-    chartButton.addEventListener("click", () => chartPanel.show(item));
+    chartButton.addEventListener("click", () => {
+      if (activeChartButton === chartButton) {
+        chartPanel.hide(true);
+        return;
+      }
+      if (activeChartButton) chartPanel.hide(false);
+      activeChartButton = chartButton;
+      chartButton.textContent = "Hide OHLCV";
+      chartButton.setAttribute("aria-label", `Hide daily OHLCV chart for ${item.mint}`);
+      chartButton.setAttribute("aria-expanded", "true");
+      chartPanel.show(item);
+    });
     chartCell.append(chartButton);
     row.append(chartCell);
 
@@ -501,6 +612,7 @@ function makeEvidenceTable(cohort) {
       `Holders: ${number(current.holderCount)}`,
       `24h origin-pool volume: ${dollars(current.volume24hUsd)}`
     ].join("\n")));
+    [...row.cells].forEach((tableCell, index) => { tableCell.dataset.label = evidenceLabels[index]; });
     dataRows.push(row);
     body.append(row);
   }
@@ -568,6 +680,7 @@ function renderEvidence(cohort) {
   const summary = document.createElement("summary");
   const sampleText = cohort.captureStatus === "sample" ? " · bounded sample" : " · reported complete census";
   summary.textContent = `${cohort.launchpadName ?? cohort.launchpadId} · D${cohort.horizonDays}${sampleText}`;
+  summary.textContent += ` \u00b7 n=${number(cohort.totalTokens)}`;
   detailsRow.append(summary);
 
   const note = document.createElement("p");
@@ -593,15 +706,41 @@ function renderEvidence(cohort) {
 
 async function load() {
   try {
-    const [healthResponse, cohortResponse] = await Promise.all([fetch("/api/health"), fetch("/api/cohorts")]);
-    if (!healthResponse.ok || !cohortResponse.ok) throw new Error("local API unavailable");
-    const status = await healthResponse.json();
-    const manifest = await cohortResponse.json();
+    let status;
+    let manifest;
+    try {
+      const [healthResponse, cohortResponse] = await Promise.all([fetch("./api/health"), fetch("./api/cohorts")]);
+      if (!healthResponse.ok || !cohortResponse.ok) throw new Error("local API unavailable");
+      status = await healthResponse.json();
+      manifest = await cohortResponse.json();
+    } catch {
+      const staticResponse = await fetch("./data/cohorts.json");
+      if (!staticResponse.ok) throw new Error("Offline cohort snapshot unavailable");
+      manifest = await staticResponse.json();
+      status = { offlineOnly: true };
+    }
     const cohorts = Array.isArray(manifest.cohorts) ? manifest.cohorts : [];
+    const publicAggregates = manifest.releaseProfile === "public-aggregates";
     const mintCount = cohorts.reduce((total, cohort) => total + (Number.isFinite(cohort.totalTokens) ? cohort.totalTokens : 0), 0);
+    const validCohorts = cohorts.filter(cohort => cohort.dataStatus === "valid");
+    const evidenceMintCount = validCohorts.reduce((total, cohort) => total + (Number.isFinite(cohort.totalTokens) ? cohort.totalTokens : 0), 0);
+    if (publicAggregates) {
+      evidenceSection.querySelector(".heading small").textContent = "PUBLIC DEMO SCOPE";
+      evidenceSection.querySelector(".heading h2").textContent = "Cohort-level data";
+      evidenceSummary.textContent = `${number(validCohorts.length)} verified cohorts · ${number(evidenceMintCount)} included mints. This static demo serves aggregated metrics only; individual mint rows and candle series are not included.`;
+      const evidenceLink = [...sectionNav.querySelectorAll("a")].find(link => link.hash === "#evidence");
+      if (evidenceLink) evidenceLink.textContent = "Data scope";
+    } else {
+      evidenceSummary.textContent = `${number(validCohorts.length)} valid cohorts · ${number(evidenceMintCount)} mints. Expand a cohort to inspect origin, migration, and daily-candle evidence.`;
+    }
 
     health.textContent = status.offlineOnly ? "Offline snapshot · no live API calls" : "Snapshot status unknown";
-    updated.textContent = manifest.generatedAt ? instant(manifest.generatedAt) : "unknown";
+    const snapshotTime = manifest.generatedAt ? instant(manifest.generatedAt) : "unknown";
+    updated.textContent = snapshotTime;
+    sidebarSnapshotState.textContent = status.offlineOnly ? "Offline snapshot" : "Snapshot status unknown";
+    sidebarSnapshotTime.textContent = snapshotTime;
+    if (manifest.generatedAt) sidebarSnapshotTime.dateTime = manifest.generatedAt;
+    else sidebarSnapshotTime.removeAttribute("datetime");
     const sourceFile = typeof manifest.sourceSnapshotFile === "string"
       ? manifest.sourceSnapshotFile.split(/[\\/]/).pop()
       : null;
@@ -621,7 +760,14 @@ async function load() {
     renderConclusions(cohorts);
     renderSoWhat(cohorts);
     renderChart(cohorts);
-    details.replaceChildren(...cohorts.map(renderEvidence));
+    if (publicAggregates) {
+      const scope = document.createElement("p");
+      scope.className = "capture-note";
+      scope.textContent = "The public static build contains original cohort-level aggregates computed from the verified snapshot, with source attribution and methodology. Per-mint records are omitted.";
+      details.replaceChildren(scope);
+    } else {
+      details.replaceChildren(...cohorts.map(renderEvidence));
+    }
     if (location.hash === "#evidence") {
       const firstEvidence = details.querySelector("details");
       if (firstEvidence) {
@@ -634,7 +780,9 @@ async function load() {
     const limits = [
       manifest.snapshotStatus === "verified" ? "Snapshot metadata is present, but cohort completeness differs by launchpad and age." : "The bundled snapshot is not marked verified.",
       ...sampleNotes,
-      "Daily OHLCV candles are available for each earliest base-token pool and for a separate main-pool series where captured. A missing date is unknown, not proof of zero activity; no active-day or retention rate is inferred.",
+      publicAggregates
+        ? "The public static demo exposes cohort-level summaries only. Candle counts and recency are derived from returned OHLCV records; missing dates remain unknown, and no active-day or retention rate is inferred."
+        : "Daily OHLCV candles are available for each earliest base-token pool and for a separate main-pool series where captured. A missing date is unknown, not proof of zero activity; no active-day or retention rate is inferred.",
       "Last-candle recency is a timestamp freshness measure, not active days or retention.",
       "A zero median 24-hour volume can coexist with positive values; mean and positive share are shown. Reserve is pool liquidity, not token valuation.",
       "The D30 LaunchLab comparison has only 7 mints, so its median is unstable."
@@ -643,6 +791,10 @@ async function load() {
     notice.hidden = false;
   } catch {
     health.textContent = "Local snapshot API unavailable";
+    sidebarSnapshotState.textContent = "Snapshot unavailable";
+    sidebarSnapshotTime.textContent = "Start the local app";
+    sidebarSnapshotTime.removeAttribute("datetime");
+    evidenceSummary.textContent = "Start the local app to load the bundled mint-level snapshot.";
     noticeText.textContent = "Start the local app to load the bundled offline snapshot.";
     notice.hidden = false;
   }

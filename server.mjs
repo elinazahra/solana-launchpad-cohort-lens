@@ -32,12 +32,14 @@ function staticFile(path, res) {
 
   let actual;
   try {
-    actual = realpathSync(resolve(PUBLIC, file));
+    actual = path === "/METHODOLOGY.md"
+      ? realpathSync(join(ROOT, "METHODOLOGY.md"))
+      : realpathSync(resolve(PUBLIC, file));
   } catch {
     return json(res, 404, { error: "Not found" });
   }
   const fromPublic = relative(PUBLIC, actual);
-  if (fromPublic === ".." || fromPublic.startsWith(`..${sep}`) || isAbsolute(fromPublic)) {
+  if (path !== "/METHODOLOGY.md" && (fromPublic === ".." || fromPublic.startsWith(".." + sep) || isAbsolute(fromPublic))) {
     return json(res, 404, { error: "Not found" });
   }
 
@@ -45,7 +47,8 @@ function staticFile(path, res) {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
-    ".json": "application/json; charset=utf-8"
+    ".json": "application/json; charset=utf-8",
+    ".md": "text/markdown; charset=utf-8"
   }[extname(actual)] ?? "application/octet-stream";
   res.writeHead(200, {
     "content-type": type,
